@@ -1,10 +1,18 @@
-# TechSolutions | AWS IAM Governance & DevSecOps
+<div align="center">
 
-Proyecto de administración de identidades, control de accesos, auditoría de seguridad y remediación automatizada sobre un entorno AWS simulado.
+# TechSolutions · Seguridad de identidades AWS
 
-**Autor:** Javier Ordóñez Muñoz
-**Formación:** 2.º ASIR | Prometeo FP - thePower
-**Áreas:** Cloud Security · IAM · DevSecOps · Python · CI/CD
+**Gobierno IAM, auditoría de configuración y remediación automatizada con Python.**
+
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![AWS IAM](https://img.shields.io/badge/AWS-IAM-232F3E?logo=amazonwebservices&logoColor=white)](https://docs.aws.amazon.com/iam/)
+[![Docker](https://img.shields.io/badge/Docker-LocalStack-2496ED?logo=docker&logoColor=white)](https://docs.localstack.cloud/)
+![Pruebas locales](https://img.shields.io/badge/Pruebas%20locales-19%2F19-326449)
+![Auditoría](https://img.shields.io/badge/Incumplimientos-11%20a%200-326449)
+
+**[Resultados](#resultados-del-proyecto) · [Arquitectura](#2-arquitectura) · [Instalación](#6-instalación-del-laboratorio) · [Uso](#7-ejecución-del-proyecto) · [Seguridad](#10-alcance-y-limitaciones)**
+
+</div>
 
 ---
 
@@ -29,42 +37,23 @@ TechSolutions es una empresa ficticia que está trasladando parte de su infraest
 
 El proyecto reproduce una configuración IAM vulnerable, identifica los errores de seguridad y aplica una remediación automatizada, verificando posteriormente la conformidad del entorno.
 
-## 2. Arquitectura propuesta
+## 2. Arquitectura
 
-### Arquitectura empresarial
+### Laboratorio ejecutado y verificado en local
 
-```mermaid
-flowchart TD
-    U[Identidades corporativas] --> E[Microsoft Entra ID]
-    E -->|SAML 2.0 y SCIM| I[AWS IAM Identity Center]
-    I --> D[Development]
-    I --> P[Production]
-    I --> S[Security and Audit]
-    I --> F[Management and Billing]
-    X[Consultor externo] -->|STS AssumeRole| R[Rol temporal de auditoría]
-    R --> S
-```
+![Arquitectura del laboratorio TechSolutions: validación, auditoría y remediación IAM](assets/architecture.svg)
 
-La federación con Microsoft Entra ID y la arquitectura multicuentas forman parte del diseño empresarial propuesto. No se han desplegado contra una organización AWS real.
+La práctica reproduce los accesos incorrectos de TechSolutions en un contenedor LocalStack aislado. Los scripts de Python despliegan el escenario, inventarían las identidades y políticas, corrigen la configuración y vuelven a auditarla. El pipeline definido en GitHub Actions automatiza este mismo proceso. **Su ejecución remota todavía no está acreditada.**
 
-### Arquitectura del laboratorio
+[Diagrama HTML autónomo](assets/architecture.html) · [SVG vectorial](assets/architecture.svg)
 
-```mermaid
-flowchart TD
-    G[GitHub Repository] --> C[GitHub Actions]
-    C --> V[JSON and Parliament]
-    C --> T[Permission Unit Tests]
-    C --> L[LocalStack Community]
-    L --> B[Vulnerable IAM State]
-    B --> A[Configuration Audit]
-    A --> R[Automated Remediation]
-    R --> F[Compliance Verification]
-    F --> I[Idempotence Test]
-    I --> S[STS Session Validation]
-    V --> O[Security Reports]
-    T --> O
-    S --> O
-```
+### Arquitectura empresarial propuesta
+
+![Diseño de federación corporativa con Entra ID, IAM Identity Center y cuentas AWS](assets/architecture-empresa.svg)
+
+Microsoft Entra ID actúa como proveedor de identidades: SAML permite la federación y SCIM el aprovisionamiento. IAM Identity Center asignaría conjuntos de permisos a grupos en las cuentas correspondientes. El consultor externo utilizaría un rol delegado de STS con restricciones temporales. Este diseño se documenta como propuesta; no se ha desplegado en AWS real.
+
+[Diagrama HTML autónomo](assets/architecture-empresa.html) · [SVG vectorial](assets/architecture-empresa.svg)
 
 ## 3. Tecnologías utilizadas
 
@@ -99,8 +88,14 @@ aws-iam-governance-techsolutions/
 ├── .github/
 │   └── workflows/
 │       └── iam-security-audit.yml
+├── assets/
+│   ├── architecture.svg
+│   ├── architecture.html
+│   ├── architecture-empresa.svg
+│   └── architecture-empresa.html
 ├── docs/
-│   └── security-exceptions.md
+│   ├── security-exceptions.md
+│   └── validacion.md
 ├── policies/
 │   ├── broken_s3_policy.json
 │   ├── fixed_s3_policy.json
@@ -230,10 +225,12 @@ El workflow automatiza dos trabajos:
 
 Incluye validación JSON, análisis estático, pruebas de permisos, detección de incumplimientos, remediación, auditoría posterior, comprobación de idempotencia y validación de sesiones STS.
 
-Se generan dos conjuntos de informes descargables desde GitHub Actions:
+El workflow está configurado para generar dos conjuntos de informes descargables desde GitHub Actions una vez ejecutado:
 
 - policy-security-reports
 - iam-integration-reports
+
+[Estado y criterios de validación](docs/validacion.md) · [Excepción FP-001](docs/security-exceptions.md)
 
 ## 9. Controles de seguridad
 
@@ -280,4 +277,14 @@ No debe utilizarse este código directamente en producción sin una revisión ad
 
 Estudiante de Administración de Sistemas Informáticos en Red y formación en ciberseguridad.
 
-Proyecto académico ampliado de forma independiente para desarrollar competencias en seguridad cloud, automatización, auditoría de identidades y DevSecOps.
+Proyecto académico ampliado para desarrollar competencias en seguridad cloud, automatización, auditoría de identidades y DevSecOps.
+
+Los diagramas se han elaborado siguiendo las pautas editoriales de [Diagram Design](https://github.com/cathrynlavery/diagram-design), adaptadas a la paleta del proyecto.
+
+---
+
+<div align="center">
+
+**TechSolutions** · Laboratorio de Administración de Sistemas y Ciberseguridad
+
+</div>

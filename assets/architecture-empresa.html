@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TechSolutions · Arquitectura empresarial</title><style>body{margin:0;background:#f7f6f1}main{max-width:1280px;margin:auto}svg{display:block;width:100%;height:auto}@media print{body{margin:0}}</style><main><svg xmlns="http://www.w3.org/2000/svg" width="1280" height="660" viewBox="0 0 1280 660" role="img" aria-labelledby="title description">
+<title id="title">TechSolutions · Arquitectura empresarial propuesta</title><desc id="description">Microsoft Entra ID federado por SAML 2.0 y aprovisionamiento SCIM a IAM Identity Center; acceso por conjuntos de permisos a cuentas AWS; consultor externo por rol STS temporal separado. Arquitectura no desplegada.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M1 1L7 4L1 7" fill="none" stroke="#52635c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>
+.paper{fill:#f7f6f1}.node{fill:#fff;stroke:#b8c2b9;stroke-width:1.2}.focus{fill:#e0ede1;stroke:#326449;stroke-width:1.6}.zone{fill:#eeefe9;stroke:#b8c2b9;stroke-width:1.1}.rule{stroke:#b8c2b9;stroke-width:1}.arrow{fill:none;stroke:#52635c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.title{font-family:Georgia,serif;font-size:43px;fill:#202d2b}.body{font-family:Arial,sans-serif;font-size:17px;fill:#52635c}.nodeTitle{font-family:Arial,sans-serif;font-size:22px;font-weight:700;fill:#202d2b}.small{font-family:Arial,sans-serif;font-size:16px;fill:#52635c}.eyebrow{font-family:Consolas,monospace;font-size:12px;letter-spacing:1.25px;font-weight:700;fill:#326449}.stat{font-family:Georgia,serif;font-size:40px;fill:#326449}.note{font-family:Arial,sans-serif;font-size:14px;fill:#52635c}
+</style>
+<rect width="1280" height="660" class="paper"/>
+<text x="48" y="40" class="eyebrow" text-anchor="start">TECHSOLUTIONS  /  SEGURIDAD CLOUD  /  02</text>
+<text x="48" y="92" class="title" text-anchor="start">Identidades centralizadas en AWS</text>
+<text x="48" y="124" class="body" text-anchor="start">Diseño empresarial propuesto · Federación, segregación de funciones y acceso temporal</text>
+<line x1="48" y1="144" x2="1232" y2="144" class="rule"/>
+<path d="M324 252 H384" class="arrow"/>
+<path d="M708 252 H768" class="arrow"/>
+<g><rect x="48" y="192" width="276" height="120" rx="6" class="node"/><text x="68" y="218" class="eyebrow" text-anchor="start">IDENTIDADES CORPORATIVAS</text><text x="68" y="250" class="nodeTitle" text-anchor="start">Microsoft Entra ID</text><text x="68" y="276" class="small" text-anchor="start">Grupos de empleados</text><text x="68" y="296" class="small" text-anchor="start">Autenticación MFA</text></g>
+<g><rect x="384" y="192" width="324" height="120" rx="6" class="focus"/><text x="404" y="218" class="eyebrow" text-anchor="start">FEDERACIÓN · SAML / SCIM</text><text x="404" y="250" class="nodeTitle" text-anchor="start">IAM Identity Center</text><text x="404" y="276" class="small" text-anchor="start">Portal y conjuntos de permisos</text><text x="404" y="296" class="small" text-anchor="start">Asignaciones por grupo y cuenta</text></g>
+<rect x="768" y="168" width="464" height="364" rx="8" class="zone"/>
+<text x="788" y="196" class="eyebrow" text-anchor="start">AWS ORGANIZATIONS · CUENTAS PROPUESTAS</text>
+<rect x="788" y="216" width="424" height="64" rx="4" class="node"/>
+<text x="804" y="242" class="nodeTitle" text-anchor="start">Desarrollo</text>
+<text x="804" y="264" class="small" text-anchor="start">Ana y Pedro · desarrollo | Luis · operación</text>
+<rect x="788" y="292" width="424" height="64" rx="4" class="node"/>
+<text x="804" y="318" class="nodeTitle" text-anchor="start">Producción</text>
+<text x="804" y="340" class="small" text-anchor="start">Luis · operación autorizada</text>
+<rect x="788" y="368" width="424" height="64" rx="4" class="node"/>
+<text x="804" y="394" class="nodeTitle" text-anchor="start">Seguridad y auditoría</text>
+<text x="804" y="416" class="small" text-anchor="start">Marta · lectura transversal según alcance</text>
+<rect x="788" y="444" width="424" height="64" rx="4" class="node"/>
+<text x="804" y="470" class="nodeTitle" text-anchor="start">Gestión y facturación</text>
+<text x="804" y="492" class="small" text-anchor="start">Carlos · consulta de costes</text>
+<g><rect x="48" y="380" width="276" height="120" rx="6" class="node"/><text x="68" y="406" class="eyebrow" text-anchor="start">TERCERO · 1 MES</text><text x="68" y="438" class="nodeTitle" text-anchor="start">Consultor externo</text><text x="68" y="464" class="small" text-anchor="start">Andrés · identidad externa</text><text x="68" y="484" class="small" text-anchor="start">Sin usuario IAM permanente</text></g>
+<g><rect x="384" y="380" width="324" height="120" rx="6" class="focus"/><text x="404" y="406" class="eyebrow" text-anchor="start">ACCESO DELEGADO · STS</text><text x="404" y="438" class="nodeTitle" text-anchor="start">Rol temporal</text><text x="404" y="464" class="small" text-anchor="start">Trust Policy y ExternalId</text><text x="404" y="484" class="small" text-anchor="start">Lectura limitada · caducidad</text></g>
+<path d="M324 440 H384" class="arrow"/>
+<path d="M708 432 H736 Q744 432 744 424 V408 Q744 400 752 400 H768" class="arrow"/>
+<text x="48" y="568" class="eyebrow" text-anchor="start">DISEÑO, NO DESPLIEGUE</text>
+<text x="48" y="596" class="body" text-anchor="start">La federación, la organización multi-cuenta y el control efectivo de MFA no se han probado en AWS real.</text>
+<line x1="48" y1="620" x2="1232" y2="620" class="rule"/>
+<text x="48" y="644" class="note" text-anchor="start">La revisión de permisos y la revocación de sesiones requieren validación específica antes de producción.</text>
+</svg></main></html>

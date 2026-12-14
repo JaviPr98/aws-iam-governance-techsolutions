@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TechSolutions · Arquitectura del laboratorio</title><style>body{margin:0;background:#f7f6f1}main{max-width:1280px;margin:auto}svg{display:block;width:100%;height:auto}@media print{body{margin:0}}</style><main><svg xmlns="http://www.w3.org/2000/svg" width="1280" height="728" viewBox="0 0 1280 728" role="img" aria-labelledby="title description">
+<title id="title">TechSolutions · Gobierno de identidades AWS</title><desc id="description">Flujo de validación local y pipeline GitHub Actions configurado: código, análisis estático, pruebas de políticas, auditoría de configuración y remediación LocalStack; resultados locales 11 a 0 y 19 de 19.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M1 1L7 4L1 7" fill="none" stroke="#52635c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>
+.paper{fill:#f7f6f1}.node{fill:#fff;stroke:#b8c2b9;stroke-width:1.2}.focus{fill:#e0ede1;stroke:#326449;stroke-width:1.6}.zone{fill:#eeefe9;stroke:#b8c2b9;stroke-width:1.1}.rule{stroke:#b8c2b9;stroke-width:1}.arrow{fill:none;stroke:#52635c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.title{font-family:Georgia,serif;font-size:43px;fill:#202d2b}.body{font-family:Arial,sans-serif;font-size:17px;fill:#52635c}.nodeTitle{font-family:Arial,sans-serif;font-size:22px;font-weight:700;fill:#202d2b}.small{font-family:Arial,sans-serif;font-size:16px;fill:#52635c}.eyebrow{font-family:Consolas,monospace;font-size:12px;letter-spacing:1.25px;font-weight:700;fill:#326449}.stat{font-family:Georgia,serif;font-size:40px;fill:#326449}.note{font-family:Arial,sans-serif;font-size:14px;fill:#52635c}
+</style>
+<rect width="1280" height="728" class="paper"/>
+<text x="48" y="40" class="eyebrow" text-anchor="start">TECHSOLUTIONS  /  SEGURIDAD CLOUD  /  01</text>
+<text x="48" y="92" class="title" text-anchor="start">Gobierno de identidades AWS</text>
+<text x="48" y="124" class="body" text-anchor="start">Laboratorio reproducible · Python, IAM y STS · Integración continua configurada</text>
+<line x1="48" y1="144" x2="1232" y2="144" class="rule"/>
+<path d="M376 232 H424" class="arrow"/>
+<path d="M776 232 H824" class="arrow"/>
+<g><rect x="48" y="168" width="328" height="128" rx="6" class="node"/><text x="68" y="194" class="eyebrow" text-anchor="start">ENTRADA · GIT</text><text x="68" y="226" class="nodeTitle" text-anchor="start">Repositorio</text><text x="68" y="252" class="small" text-anchor="start">Políticas JSON y Trust Policy</text><text x="68" y="272" class="small" text-anchor="start">Scripts Python · Docker Compose</text></g>
+<g><rect x="424" y="168" width="352" height="128" rx="6" class="node"/><text x="444" y="194" class="eyebrow" text-anchor="start">TRABAJO 01 · CI</text><text x="444" y="226" class="nodeTitle" text-anchor="start">Validación de políticas</text><text x="444" y="252" class="small" text-anchor="start">Parliament · excepción FP-001</text><text x="444" y="272" class="small" text-anchor="start">19 pruebas de lógica IAM</text></g>
+<g><rect x="824" y="168" width="408" height="128" rx="6" class="node"/><text x="844" y="194" class="eyebrow" text-anchor="start">TRABAJO 02 · CI</text><text x="844" y="226" class="nodeTitle" text-anchor="start">Integración y remediación</text><text x="844" y="252" class="small" text-anchor="start">LocalStack Community · IAM / STS</text><text x="844" y="272" class="small" text-anchor="start">Ejecución remota pendiente</text></g>
+<rect x="48" y="336" width="1184" height="196" rx="8" class="zone"/>
+<text x="68" y="364" class="eyebrow" text-anchor="start">CICLO DE PRUEBA LOCAL · 127.0.0.1:4566</text>
+<path d="M1028 296V332" class="arrow"/>
+<path d="M308 444 H344" class="arrow"/>
+<path d="M584 444 H620" class="arrow"/>
+<path d="M860 444 H896" class="arrow"/>
+<g><rect x="68" y="384" width="240" height="128" rx="6" class="node"/><text x="88" y="410" class="eyebrow" text-anchor="start">01 · DESPLIEGUE</text><text x="88" y="442" class="nodeTitle" text-anchor="start">Estado vulnerable</text><text x="88" y="468" class="small" text-anchor="start">6 usuarios · 5 grupos</text><text x="88" y="488" class="small" text-anchor="start">Permisos heredados</text></g>
+<g><rect x="344" y="384" width="240" height="128" rx="6" class="node"/><text x="364" y="410" class="eyebrow" text-anchor="start">02 · AUDITORÍA</text><text x="364" y="442" class="nodeTitle" text-anchor="start">11 incumplimientos</text><text x="364" y="468" class="small" text-anchor="start">Inventario y políticas</text><text x="364" y="488" class="small" text-anchor="start">Código de salida 1</text></g>
+<g><rect x="620" y="384" width="240" height="128" rx="6" class="focus"/><text x="640" y="410" class="eyebrow" text-anchor="start">03 · CORRECCIÓN</text><text x="640" y="442" class="nodeTitle" text-anchor="start">Remediación</text><text x="640" y="468" class="small" text-anchor="start">Versionado de políticas</text><text x="640" y="488" class="small" text-anchor="start">Rol externo temporal</text></g>
+<g><rect x="896" y="384" width="316" height="128" rx="6" class="focus"/><text x="916" y="410" class="eyebrow" text-anchor="start">04 · VERIFICACIÓN</text><text x="916" y="442" class="nodeTitle" text-anchor="start">Estado conforme</text><text x="916" y="468" class="small" text-anchor="start">0 hallazgos · idempotencia</text><text x="916" y="488" class="small" text-anchor="start">STS simulado: 900 s</text></g>
+<text x="48" y="568" class="eyebrow" text-anchor="start">RESULTADOS OBSERVADOS EN LOCAL</text>
+<text x="48" y="616" class="stat" text-anchor="start">11 → 0</text>
+<text x="48" y="644" class="small" text-anchor="start">Incumplimientos de configuración</text>
+<text x="464" y="616" class="stat" text-anchor="start">19 / 19</text>
+<text x="464" y="644" class="small" text-anchor="start">Pruebas de lógica superadas</text>
+<text x="864" y="616" class="stat" text-anchor="start">0</text>
+<text x="864" y="644" class="small" text-anchor="start">Cambios en segunda ejecución</text>
+<line x1="48" y1="668" x2="1232" y2="668" class="rule"/>
+<text x="48" y="696" class="note" text-anchor="start">Alcance: configuración simulada y pruebas locales; no acredita autorización real en AWS ni ejecución remota de CI.</text>
+</svg></main></html>
