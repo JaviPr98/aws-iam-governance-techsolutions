@@ -1,0 +1,96 @@
+name: IAM Governance & Security Audit (TechSolutions)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  static-policy-audit:
+    name: Auditoria Estatica de Politicas (JSON + Parliament)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Validar sintaxis JSON (policies/ y roles/)
+        run: |
+          for f in policies/*.json roles/*.json; do
+            python -m json.tool "$f" > /dev/null
+            echo "[OK] Sintaxis valida: $f"
+          done
+
+      - name: Auditar politicas productivas con Parliament
+        env:
+          PYTHONWARNINGS: ignore
+        run: |
+          status=0
+          for f in policies/*.json; do
+            if [ "$(basename "$f")" = "broken_s3_policy.json" ]; then
+              continue
+            fi
+            out=$(parliament --file "$f")
+            if [ -n "$out" ]; then
+              echo "[FAIL] Hallazgos en $f:"
+              echo "$out"
+              status=1
+            else
+              echo "[OK] $f -> 0 hallazgos de seguridad."
+            fi
+          done
+          exit $status
+
+  localstack-iam-e2e:
+    name: Ciclo Completo IAM/STS en LocalStack
+    runs-on: ubuntu-latest
+    needs: static-policy-audit
+    services:
+      localstack:
+        image: localstack/localstack:3.8
+        ports:
+          - 4566:4566
+        env:
+          SERVICES: iam,sts,s3,ec2
+          AWS_DEFAULT_REGION: eu-south-2
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Esperar disponibilidad de LocalStack
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:4566/_localstack/health | grep -q iam; then
+              echo "[OK] LocalStack disponible en puerto 4566."
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
+
+      - name: Desplegar, auditar, remediar y verificar conformidad IAM
+        run: |
+          python scripts/01_deploy_broken_state.py
+          python scripts/02_audit_iam.py | tee audit_before.log
+          grep -q "RESULTADO: NO CONFORME" audit_before.log
+          python scripts/03_remediate_and_test_sts.py
+          python scripts/02_audit_iam.py | tee audit_after.log
+          grep -q "RESULTADO: CONFORME" audit_after.log

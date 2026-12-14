@@ -1,0 +1,24 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowExternalConsultantWithMFAAndExpiry",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::222233334444:user/andres.consultant"
+      },
+      "Action": "sts:AssumeRole",
+      "Condition": {
+        "StringEquals": {
+          "sts:ExternalId": "TechSolutions-Audit-2026-Q4"
+        },
+        "Bool": {
+          "aws:MultiFactorAuthPresent": "true"
+        },
+        "DateLessThan": {
+          "aws:CurrentTime": "2027-01-10T23:59:59Z"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowSecurityReadOnlyGlobal",
+      "Effect": "Allow",
+      "Action": [
+        "iam:ListPolicies",
+        "iam:ListGroups",
+        "iam:ListUsers",
+        "iam:GenerateCredentialReport",
+        "ec2:DescribeInstances",
+        "ec2:DescribeSecurityGroups",
+        "s3:ListAllMyBuckets",
+        "config:DescribeConfigRules",
+        "cloudtrail:DescribeTrails"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "Bool": {
+          "aws:MultiFactorAuthPresent": "true"
+        },
+        "DateLessThan": {
+          "aws:CurrentTime": "2027-01-10T23:59:59Z"
+        }
+      }
+    },
+    {
+      "Sid": "AllowReadIAMPolicies",
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetPolicy",
+        "iam:GetPolicyVersion"
+      ],
+      "Resource": "arn:aws:iam::000000000000:policy/*",
+      "Condition": {
+        "Bool": {
+          "aws:MultiFactorAuthPresent": "true"
+        },
+        "DateLessThan": {
+          "aws:CurrentTime": "2027-01-10T23:59:59Z"
+        }
+      }
+    },
+    {
+      "Sid": "AllowReadS3BucketConfig",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetBucketPolicy",
+        "s3:GetBucketPublicAccessBlock"
+      ],
+      "Resource": "arn:aws:s3:::techsolutions-*",
+      "Condition": {
+        "Bool": {
+          "aws:MultiFactorAuthPresent": "true"
+        },
+        "DateLessThan": {
+          "aws:CurrentTime": "2027-01-10T23:59:59Z"
+        }
+      }
+    },
+    {
+      "Sid": "AllowReadCloudTrailStatus",
+      "Effect": "Allow",
+      "Action": "cloudtrail:GetTrailStatus",
+      "Resource": "arn:aws:cloudtrail:eu-south-2:000000000000:trail/*",
+      "Condition": {
+        "Bool": {
+          "aws:MultiFactorAuthPresent": "true"
+        },
+        "DateLessThan": {
+          "aws:CurrentTime": "2027-01-10T23:59:59Z"
+        }
+      }
+    },
+    {
+      "Sid": "ExplicitDenyDataAndBilling",
+      "Effect": "Deny",
+      "Action": [
+        "s3:GetObject",
+        "billing:*",
+        "ce:*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
