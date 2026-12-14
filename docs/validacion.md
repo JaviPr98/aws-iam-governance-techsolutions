@@ -13,9 +13,39 @@
 | Idempotencia | Segunda remediación sin cambios registrados |
 | Sesión STS | Identidad simulada comprobada, vigencia de 900 s y credenciales ocultas |
 | Pruebas de lógica | 19/19 casos aprobados |
-| Pipeline | YAML validado: 2 trabajos y 19 pasos; ejecución remota pendiente de acreditar |
+| Pipeline | 2 trabajos y 19 pasos definidos; ambos trabajos completados correctamente en GitHub Actions |
 
-Los resultados corresponden a las pruebas realizadas el 14 de diciembre de 2026. No constituyen una certificación de seguridad ni una prueba de autorización efectiva en AWS.
+Los resultados corresponden a las pruebas locales y a la ejecución remota del 14 de diciembre de 2026. No constituyen una certificación de seguridad ni una prueba de autorización efectiva en AWS.
+
+## Evidencia de ejecución en GitHub Actions
+
+- [Ejecución 49347680335](https://github.com/JaviPr98/aws-iam-governance-techsolutions/actions/runs/49347680335), resultado: **success**.
+- Commit probado: `ebebb5f384203cde9a889fc1166baf6d2a66414d`.
+- Trabajo de políticas: 6 políticas revisadas, 0 hallazgos sin resolver y 19 pruebas superadas.
+- Trabajo de integración: 11 hallazgos antes de la remediación, 0 después; idempotencia y sesión STS verificadas.
+- Informes generados: `policy-security-reports` (ID 16785784086) e `iam-integration-reports` (ID 16788863660). Son artefactos sujetos a la retención de GitHub Actions.
+
+Extractos de las salidas registradas por el runner, sin los comandos de consola:
+
+```text
+Security policies checked : 6
+Approved false positives  : 1
+Unresolved findings       : 0
+Tests executed : 19
+Tests passed   : 19
+Tests failed   : 0
+
+Total findings: 11
+RESULTADO: NO CONFORME
+RESULT: REMEDIATION COMPLETED
+Total findings: 0
+RESULTADO: CONFORME
+[PASS] Idempotence validation
+[PASS] Temporary identity verified
+[PASS] Credential lifetime verified
+Credentials: REDACTED
+RESULT: PASS
+```
 
 ## Criterios de ejecución
 

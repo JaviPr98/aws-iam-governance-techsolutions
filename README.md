@@ -9,6 +9,7 @@
 [![Docker](https://img.shields.io/badge/Docker-LocalStack-2496ED?logo=docker&logoColor=white)](https://docs.localstack.cloud/)
 ![Pruebas locales](https://img.shields.io/badge/Pruebas%20locales-19%2F19-326449)
 ![Auditoría](https://img.shields.io/badge/Incumplimientos-11%20a%200-326449)
+[![CI verificada](https://img.shields.io/badge/CI-verificada-326449)](https://github.com/JaviPr98/aws-iam-governance-techsolutions/actions/runs/49347680335)
 
 **[Resultados](#resultados-del-proyecto) · [Arquitectura](#2-arquitectura) · [Instalación](#6-instalación-del-laboratorio) · [Uso](#7-ejecución-del-proyecto) · [Seguridad](#10-alcance-y-limitaciones)**
 
@@ -18,7 +19,7 @@
 
 ## Resultados del proyecto
 
-| Indicador | Resultado validado en local |
+| Indicador | Resultado validado en local y reproducido en CI |
 |---|---:|
 | Incumplimientos iniciales de configuración | 11 |
 | Incumplimientos después de la remediación | 0 |
@@ -43,7 +44,7 @@ El proyecto reproduce una configuración IAM vulnerable, identifica los errores 
 
 ![Arquitectura del laboratorio TechSolutions: validación, auditoría y remediación IAM](assets/architecture.svg)
 
-La práctica reproduce los accesos incorrectos de TechSolutions en un contenedor LocalStack aislado. Los scripts de Python despliegan el escenario, inventarían las identidades y políticas, corrigen la configuración y vuelven a auditarla. El pipeline definido en GitHub Actions automatiza este mismo proceso. **Su ejecución remota todavía no está acreditada.**
+La práctica reproduce los accesos incorrectos de TechSolutions en un contenedor LocalStack aislado. Los scripts de Python despliegan el escenario, inventarían las identidades y políticas, corrigen la configuración y vuelven a auditarla. El pipeline definido en GitHub Actions automatiza este mismo proceso. **La ejecución remota ha sido verificada:** ambos trabajos finalizaron correctamente el 14 de diciembre de 2026. [Consultar ejecución de GitHub Actions](https://github.com/JaviPr98/aws-iam-governance-techsolutions/actions/runs/49347680335).
 
 [Diagrama HTML autónomo](assets/architecture.html) · [SVG vectorial](assets/architecture.svg)
 
@@ -225,12 +226,12 @@ El workflow automatiza dos trabajos:
 
 Incluye validación JSON, análisis estático, pruebas de permisos, detección de incumplimientos, remediación, auditoría posterior, comprobación de idempotencia y validación de sesiones STS.
 
-El workflow está configurado para generar dos conjuntos de informes descargables desde GitHub Actions una vez ejecutado:
+La ejecución verificada generó los dos paquetes de informes previstos:
 
 - policy-security-reports
 - iam-integration-reports
 
-[Estado y criterios de validación](docs/validacion.md) · [Excepción FP-001](docs/security-exceptions.md)
+[Ejecución CI verificada y artefactos](https://github.com/JaviPr98/aws-iam-governance-techsolutions/actions/runs/49347680335) · [Estado y criterios de validación](docs/validacion.md) · [Excepción FP-001](docs/security-exceptions.md)
 
 ## 9. Controles de seguridad
 
