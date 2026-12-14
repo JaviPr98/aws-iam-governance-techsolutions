@@ -21,7 +21,7 @@
           "aws:MultiFactorAuthPresent": "true"
         },
         "DateLessThan": {
-          "aws:CurrentTime": "2027-01-10T23:59:59Z"
+          "aws:CurrentTime": "2027-01-14T00:00:00Z"
         }
       }
     },
@@ -38,7 +38,7 @@
           "aws:MultiFactorAuthPresent": "true"
         },
         "DateLessThan": {
-          "aws:CurrentTime": "2027-01-10T23:59:59Z"
+          "aws:CurrentTime": "2027-01-14T00:00:00Z"
         }
       }
     },
@@ -55,7 +55,7 @@
           "aws:MultiFactorAuthPresent": "true"
         },
         "DateLessThan": {
-          "aws:CurrentTime": "2027-01-10T23:59:59Z"
+          "aws:CurrentTime": "2027-01-14T00:00:00Z"
         }
       }
     },
@@ -69,17 +69,33 @@
           "aws:MultiFactorAuthPresent": "true"
         },
         "DateLessThan": {
-          "aws:CurrentTime": "2027-01-10T23:59:59Z"
+          "aws:CurrentTime": "2027-01-14T00:00:00Z"
         }
       }
     },
     {
-      "Sid": "ExplicitDenyDataAndBilling",
+      "Sid": "DenyAllAfterContractExpiration",
+      "Effect": "Deny",
+      "Action": "*",
+      "Resource": "*",
+      "Condition": {
+        "DateGreaterThanEquals": {
+          "aws:CurrentTime": "2027-01-14T00:00:00Z"
+        }
+      }
+    },
+    {
+      "Sid": "ExplicitSecurityGuardrails",
       "Effect": "Deny",
       "Action": [
-        "s3:GetObject",
         "billing:*",
-        "ce:*"
+        "ce:*",
+        "budgets:*",
+        "cur:*",
+        "invoicing:*",
+        "payments:*",
+        "tax:*",
+        "s3:GetObject*"
       ],
       "Resource": "*"
     }
