@@ -17,6 +17,12 @@
 
 ---
 
+## Documentación del proyecto
+
+[**Consultar o descargar la memoria técnica completa (PDF)**](docs/TechSolutions_AWS_IAM_Javier_Ord%C3%B3%C3%B1ez_Mu%C3%B1oz.pdf)
+
+Autor: Javier Ordóñez Muñoz. Incluye la configuración del laboratorio, las políticas IAM, las evidencias de auditoría y remediación, los diagramas y las pruebas de integración.
+
 ## Resultados del proyecto
 
 | Indicador | Resultado validado en local y reproducido en CI |
@@ -95,6 +101,7 @@ aws-iam-governance-techsolutions/
 │   ├── architecture-empresa.svg
 │   └── architecture-empresa.html
 ├── docs/
+│   ├── TechSolutions_AWS_IAM_Javier_Ordóñez_Muñoz.pdf
 │   ├── security-exceptions.md
 │   └── validacion.md
 ├── policies/
