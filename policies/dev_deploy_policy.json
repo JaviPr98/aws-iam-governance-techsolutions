@@ -81,13 +81,17 @@
       }
     },
     {
-      "Sid": "DenyProductionIAMAndBilling",
+      "Sid": "ExplicitSecurityGuardrails",
       "Effect": "Deny",
       "Action": [
         "iam:*",
         "billing:*",
         "ce:*",
-        "budgets:*"
+        "budgets:*",
+        "cur:*",
+        "invoicing:*",
+        "payments:*",
+        "tax:*"
       ],
       "Resource": "*"
     }

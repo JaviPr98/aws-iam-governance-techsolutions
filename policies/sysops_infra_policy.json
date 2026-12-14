@@ -72,14 +72,22 @@
       }
     },
     {
-      "Sid": "DenyAuditTamperingAndIAMAdmin",
+      "Sid": "ExplicitSecurityGuardrails",
       "Effect": "Deny",
       "Action": [
+        "iam:*",
+        "billing:*",
+        "ce:*",
+        "budgets:*",
+        "cur:*",
+        "invoicing:*",
+        "payments:*",
+        "tax:*",
         "cloudtrail:DeleteTrail",
         "cloudtrail:StopLogging",
-        "iam:CreateUser",
-        "iam:AttachUserPolicy",
-        "iam:AttachGroupPolicy"
+        "cloudtrail:UpdateTrail",
+        "cloudtrail:PutEventSelectors",
+        "cloudtrail:PutInsightSelectors"
       ],
       "Resource": "*"
     }

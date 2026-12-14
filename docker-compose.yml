@@ -3,7 +3,7 @@ services:
     image: localstack/localstack:3.8
     container_name: techsolutions-aws-local
     ports:
-      - "4566:4566"
+      - "127.0.0.1:4566:4566"
     environment:
       - SERVICES=iam,sts,s3,ec2
       - AWS_DEFAULT_REGION=eu-south-2
